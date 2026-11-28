@@ -12,6 +12,7 @@ const NAV = [
   { href: "/downloads", label: "Downloads" },
   { href: "/docs", label: "Docs" },
   { href: "/blog", label: "Blog" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export default function Header({ user, roles }: HeaderProps) {
