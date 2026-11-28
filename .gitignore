@@ -14,3 +14,6 @@ vendor/
 
 # Playwright MCP scratch (screenshots, snapshots, console logs)
 .playwright-mcp/
+
+# Local preview of release screenshots (CI uploads the real ones to S3)
+static/screenshots/preview/

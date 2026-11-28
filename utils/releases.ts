@@ -60,7 +60,7 @@ export async function getReleases(): Promise<{ [k: string]: S3File }> {
   return latest;
 }
 
-async function listAllObjects(
+export async function listAllObjects(
   bucketName: string,
   prefix: string = "",
   continuationToken?: string,
@@ -99,7 +99,7 @@ async function listAllObjects(
 }
 
 // Function to generate a public URL for an S3 object
-function generatePublicUrl(
+export function generatePublicUrl(
   bucketName: string,
   objectKey: string,
   region = "eu-central-1",
