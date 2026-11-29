@@ -1,6 +1,7 @@
 import { Head } from "fresh/runtime";
 import type { ComponentChildren } from "preact";
 import Kicker from "../components/Kicker.tsx";
+import ConnectionDiagram from "../components/ConnectionDiagram.tsx";
 
 const link = "text-primary-400 hover:text-primary-300 underline";
 
@@ -21,9 +22,16 @@ const FAQ: { id: string; q: string; a: ComponentChildren }[] = [
     a: (
       <>
         <p>
-          The app itself is not. Its backbone is: Microgamma is built on
-          libraries we wrote and publish under open licences, and anyone can use
-          them in their own projects.
+          The app itself is not. Microgamma doesn't invent new technology: it is
+          a careful combination of proven pieces, such as WebRTC, libp2p and
+          Opus. How we put them together is the only edge we have over the
+          players already filling this market, and publishing the code would
+          give it away.
+        </p>
+        <p class="mt-3">
+          Its backbone is open, though. Microgamma is built on libraries we
+          wrote and publish under open licences, and anyone can use them in
+          their own projects.
         </p>
         <ul class="list-disc pl-6 mt-3 space-y-1">
           <li>
@@ -232,10 +240,19 @@ const FAQ: { id: string; q: string; a: ComponentChildren }[] = [
     a: (
       <>
         <p>
-          Over WebRTC, the technology behind video calls like Google Meet,
-          except only audio travels, and it goes peer to peer between your
-          devices. So it works on your home Wi-Fi, from a hotel, or on mobile
-          data, without touching your router.
+          Over WebRTC, the technology behind video calls like Google Meet. The
+          streamer and your device each connect to our relay, which introduces
+          them. From then on the connection is entirely peer to peer: the data
+          (your library, the queue, the controls) and the audio, encoded as
+          Opus, travel straight between your devices. So it works on your home
+          Wi-Fi, from a hotel, or on mobile data, without touching your router.
+        </p>
+        <ConnectionDiagram />
+        <p>
+          On some networks a direct link isn't possible. Then a{" "}
+          <a href="/docs/ice-servers" class={link}>TURN server</a>{" "}
+          passes the traffic along. Premium includes ours, or you can use your
+          own.
         </p>
         <p class="mt-3">
           Install Microgamma on the machine with your music, log in, pick a
