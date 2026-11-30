@@ -1,4 +1,5 @@
 import { useSignal } from "@preact/signals";
+import { track } from "../utils/track.ts";
 
 interface CopyCommandProps {
   command: string;
@@ -17,6 +18,7 @@ export default function CopyCommand({ command, label }: CopyCommandProps) {
     try {
       await navigator.clipboard.writeText(command);
       copied.value = true;
+      track("copy_command", { command });
       setTimeout(() => (copied.value = false), 1800);
     } catch {
       copied.value = false;

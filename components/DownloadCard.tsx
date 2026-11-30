@@ -113,6 +113,9 @@ export function DownloadCard({ release }: { release: withPlatform<Release> }) {
       </p>
       <a
         href={release.url}
+        data-track="download"
+        data-track-platform={release.platform}
+        data-track-version={version}
         class={`${colors.bg} text-white px-6 py-3 rounded-sm font-head text-sm uppercase tracking-widest ${colors.hover} transition inline-block text-center`}
       >
         ▸ Download v{version}
