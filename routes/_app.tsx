@@ -6,8 +6,6 @@ import PrivateLayout from "../components/PrivateLayout.tsx";
 import ShareLayout from "../components/ShareLayout.tsx";
 
 export default define.page(function App({ Component, state, route }) {
-  const COUNTLY_APP_KEY = Deno.env.get("COUNTLY_APP_KEY");
-
   return (
     <html>
       <head>
@@ -104,9 +102,7 @@ export default define.page(function App({ Component, state, route }) {
           /* Analytics only in the production build — never under `deno task dev`
             (Vite dev server), where import.meta.env.DEV is true. */
         }
-        {!import.meta.env.DEV && COUNTLY_APP_KEY && (
-          <CountlyAnalytics appKey={COUNTLY_APP_KEY} />
-        )}
+        {!import.meta.env.DEV && <CountlyAnalytics />}
       </body>
     </html>
   );

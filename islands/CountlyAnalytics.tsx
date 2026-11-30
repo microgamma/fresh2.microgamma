@@ -1,38 +1,20 @@
 import { useEffect } from "preact/hooks";
-import Countly from "npm:countly-sdk-web";
+import Countly from "countly-sdk-web";
 
-interface CountlyAnalyticsProps {
-  appKey: string;
-  url?: string;
-}
+// "Microgamma Website" on the staging server. Both values ship to every
+// visitor's browser, so they are config, not secrets.
+const APP_KEY = "ddc4e7c49e2b827b3fece036a01351700fde3e39";
+const SERVER = "https://staging.count.ly";
 
-declare global {
-  // Augment the global scope safely
-  var Countly: any;
-}
-
-export function track(event: string, segmentation?: Record<string, unknown>) {
-  globalThis.Countly?.add_event({
-    key: event,
-    segmentation,
-  });
-}
-
-export default function CountlyAnalytics(
-  { appKey, url }: CountlyAnalyticsProps,
-) {
+export default function CountlyAnalytics() {
   useEffect(() => {
-    Countly.init({
-      app_key: appKey,
-      url: url || "https://master.count.ly",
-      debug: false,
-    });
+    Countly.init({ app_key: APP_KEY, url: SERVER, debug: false });
 
     Countly.track_sessions();
     Countly.track_clicks();
     Countly.track_links();
     Countly.track_pageview();
-  }, [appKey, url]);
+  }, []);
 
   return null;
 }
