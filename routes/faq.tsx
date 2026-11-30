@@ -42,12 +42,6 @@ const FAQ: { id: string; q: string; a: ComponentChildren }[] = [
             web-component framework, the styles, list and JSON database
             packages.
           </li>
-          <li>
-            <code>@microgamma/apigator</code> and{" "}
-            <code>@microgamma/datagator</code>{" "}
-            — the API and data-access layers, with their DynamoDB and MongoDB
-            adapters.
-          </li>
         </ul>
         <p class="mt-3">
           At the end of the beta we will open-source the relay server. You will
@@ -340,15 +334,17 @@ export default function FaqPage() {
             {FAQ.map(({ id, q, a }) => (
               <details
                 id={id}
-                class="group card-glow rounded-xl bg-black/60 backdrop-blur-sm border border-primary-400/30 p-6"
+                data-track="faq_open"
+                data-track-question={id}
+                class="group card-glow rounded-xl bg-black/60 backdrop-blur-sm border border-primary-400/30"
               >
-                <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-xl font-semibold text-primary-300">
-                  <a href={`#${id}`} class="hover:text-primary-200">{q}</a>
+                <summary class="cursor-pointer list-none p-6 flex items-center justify-between gap-4 text-xl font-semibold text-primary-300 hover:text-primary-200">
+                  {q}
                   <span class="text-cyber transition group-open:rotate-90">
                     ▸
                   </span>
                 </summary>
-                <div class="mt-4 text-gray-300 leading-relaxed">{a}</div>
+                <div class="px-6 pb-6 text-gray-300 leading-relaxed">{a}</div>
               </details>
             ))}
           </div>
